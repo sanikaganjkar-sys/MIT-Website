@@ -1,0 +1,1265 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty | MIT ACS BARSHI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            background: #101828;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: #4f9cff;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #4f9cff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+
+            height: 330px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            color: white;
+
+            background:
+            linear-gradient(
+                rgba(16,24,40,.86),
+                rgba(16,24,40,.86)
+            ),
+            url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .page-header h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #d7dce5;
+        }
+
+
+        /* ================= FACULTY SECTION ================= */
+
+        .faculty-section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: #4f9cff;
+            font-weight: 600;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #777;
+            margin-top: 10px;
+        }
+
+
+        /* ================= SEARCH ================= */
+
+        .search-container {
+
+            max-width: 600px;
+
+            margin: 0 auto 25px;
+
+            position: relative;
+        }
+
+        .search-container input {
+
+            width: 100%;
+
+            padding: 16px 50px 16px 20px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 10px;
+
+            background: white;
+
+            box-shadow:
+            0 8px 25px rgba(0,0,0,.07);
+
+            font-size: 14px;
+        }
+
+        .search-container i {
+
+            position: absolute;
+
+            right: 20px;
+
+            top: 17px;
+
+            color: #4f9cff;
+        }
+
+
+        /* ================= FILTER BUTTONS ================= */
+
+        .filters {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-bottom: 45px;
+        }
+
+        .filter-btn {
+
+            border: none;
+
+            padding: 10px 18px;
+
+            border-radius: 20px;
+
+            background: white;
+
+            color: #555;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+
+            background: #4f9cff;
+
+            color: white;
+        }
+
+
+        /* ================= FACULTY GRID ================= */
+
+        .faculty-grid {
+
+            display: grid;
+
+            grid-template-columns:
+            repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* ================= FACULTY CARD ================= */
+
+        .faculty-card {
+
+            background: white;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            box-shadow:
+            0 8px 30px rgba(0,0,0,.06);
+
+            transition: .3s;
+        }
+
+        .faculty-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+            0 15px 35px rgba(0,0,0,.12);
+        }
+
+
+        /* ================= IMAGE ================= */
+
+        .faculty-image {
+
+            height: 270px;
+
+            overflow: hidden;
+
+            position: relative;
+        }
+
+        .faculty-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: .5s;
+        }
+
+        .faculty-card:hover img {
+
+            transform: scale(1.06);
+        }
+
+
+        /* ================= SOCIAL ================= */
+
+        .social {
+
+            position: absolute;
+
+            bottom: 15px;
+
+            left: 0;
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+        }
+
+        .social a {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: #2563eb;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-decoration: none;
+
+            opacity: 0;
+
+            transform: translateY(10px);
+
+            transition: .3s;
+        }
+
+        .faculty-card:hover .social a {
+
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* ================= CONTENT ================= */
+
+        .faculty-content {
+
+            padding: 25px;
+        }
+
+        .faculty-content h3 {
+
+            margin-bottom: 5px;
+        }
+
+        .faculty-content .position {
+
+            color: #4f9cff;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 12px;
+        }
+
+        .faculty-content p {
+
+            color: #777;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin-bottom: 15px;
+        }
+
+        .department-tag {
+
+            display: inline-block;
+
+            padding: 6px 10px;
+
+            background: #eaf3ff;
+
+            color: #2563eb;
+
+            border-radius: 5px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+
+        /* ================= NO RESULT ================= */
+
+        #noResult {
+
+            display: none;
+
+            text-align: center;
+
+            color: #777;
+
+            padding: 30px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #0b1120;
+
+            color: white;
+
+            padding: 50px 7% 20px;
+        }
+
+        .footer-content {
+
+            display: grid;
+
+            grid-template-columns:
+            2fr 1fr 1fr;
+
+            gap: 40px;
+        }
+
+        footer h3 {
+
+            margin-bottom: 15px;
+        }
+
+        footer p {
+
+            color: #aab2c0;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+        footer ul {
+
+            list-style: none;
+        }
+
+        footer li {
+
+            margin-bottom: 10px;
+        }
+
+        footer a {
+
+            color: #aab2c0;
+
+            text-decoration: none;
+        }
+
+        footer a:hover {
+
+            color: white;
+        }
+
+        .copyright {
+
+            border-top:
+            1px solid #273044;
+
+            margin-top: 35px;
+
+            padding-top: 20px;
+
+            text-align: center;
+
+            color: #7f899a;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+
+                display: none;
+
+                position: absolute;
+
+                top: 65px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: #101828;
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 20px;
+            }
+
+            .nav-links.active {
+
+                display: flex;
+            }
+
+            .menu-btn {
+
+                display: block;
+            }
+
+            .faculty-grid {
+
+                grid-template-columns:
+                repeat(2, 1fr);
+            }
+
+            .footer-content {
+
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            .page-header h1 {
+
+                font-size: 35px;
+            }
+
+            .faculty-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        MIT ACS BARSHI
+
+    </div>
+
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="about.html">
+                About
+            </a>
+        </li>
+
+        <li>
+            <a href="departments.html">
+                Departments
+            </a>
+        </li>
+
+        <li>
+            <a href="faculty.html" class="active">
+                Faculty
+            </a>
+        </li>
+
+        <li>
+            <a href="notices.html">
+                Notices
+            </a>
+        </li>
+
+        <li>
+            <a href="contact.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="menu-btn"
+         onclick="toggleMenu()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HEADER ================= -->
+
+<section class="page-header">
+
+    <div>
+
+        <h1>Our Faculty</h1>
+
+        <p>
+            Meet our experienced and dedicated faculty members.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FACULTY ================= -->
+
+<section class="faculty-section">
+
+
+    <div class="section-title">
+
+        <span>OUR TEAM</span>
+
+        <h2>Meet Our Faculty</h2>
+
+        <p>
+            Experienced educators helping students build their future.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search faculty by name..."
+            onkeyup="filterFaculty()">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+
+        <button
+            class="filter-btn active"
+            onclick="filterDepartment('all', this)">
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterDepartment('cs', this)">
+            Computer Science
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterDepartment('it', this)">
+            IT
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterDepartment('science', this)">
+            Science
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterDepartment('commerce', this)">
+            Commerce
+        </button>
+
+    </div>
+
+
+    <!-- FACULTY GRID -->
+
+    <div class="faculty-grid" id="facultyGrid">
+
+
+        <!-- FACULTY 1 -->
+
+        <div class="faculty-card"
+             data-department="cs"
+             data-name="Dr. Rahul Sharma">
+
+            <div class="faculty-image">
+
+                <img
+                    src="https://randomuser.me/api/portraits/men/32.jpg"
+                    alt="Dr Rahul Sharma">
+
+                <div class="social">
+
+                    <a href="#">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="faculty-content">
+
+                <h3>
+                    Dr. Rahul Sharma
+                </h3>
+
+                <div class="position">
+                    Head of Department
+                </div>
+
+                <p>
+                    Specialization in Artificial Intelligence,
+                    Machine Learning and Data Science.
+                </p>
+
+                <span class="department-tag">
+                    Computer Science
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FACULTY 2 -->
+
+        <div class="faculty-card"
+             data-department="cs"
+             data-name="Prof. Priya Deshmukh">
+
+            <div class="faculty-image">
+
+                <img
+                    src="https://randomuser.me/api/portraits/women/44.jpg"
+                    alt="Prof Priya Deshmukh">
+
+                <div class="social">
+
+                    <a href="#">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="faculty-content">
+
+                <h3>
+                    Prof. Priya Deshmukh
+                </h3>
+
+                <div class="position">
+                    Assistant Professor
+                </div>
+
+                <p>
+                    Specialization in Web Development,
+                    JavaScript and Software Engineering.
+                </p>
+
+                <span class="department-tag">
+                    Computer Science
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FACULTY 3 -->
+
+        <div class="faculty-card"
+             data-department="it"
+             data-name="Prof. Amit Patil">
+
+            <div class="faculty-image">
+
+                <img
+                    src="https://randomuser.me/api/portraits/men/46.jpg"
+                    alt="Prof Amit Patil">
+
+                <div class="social">
+
+                    <a href="#">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="faculty-content">
+
+                <h3>
+                    Prof. Amit Patil
+                </h3>
+
+                <div class="position">
+                    Associate Professor
+                </div>
+
+                <p>
+                    Specialization in Networking,
+                    Cloud Computing and Cybersecurity.
+                </p>
+
+                <span class="department-tag">
+                    Information Technology
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FACULTY 4 -->
+
+        <div class="faculty-card"
+             data-department="science"
+             data-name="Dr. Sneha Kulkarni">
+
+            <div class="faculty-image">
+
+                <img
+                    src="https://randomuser.me/api/portraits/women/65.jpg"
+                    alt="Dr Sneha Kulkarni">
+
+                <div class="social">
+
+                    <a href="#">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="faculty-content">
+
+                <h3>
+                    Dr. Sneha Kulkarni
+                </h3>
+
+                <div class="position">
+                    Professor
+                </div>
+
+                <p>
+                    Specialization in Physics,
+                    scientific research and laboratory studies.
+                </p>
+
+                <span class="department-tag">
+                    Science
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FACULTY 5 -->
+
+        <div class="faculty-card"
+             data-department="commerce"
+             data-name="Prof. Neha Joshi">
+
+            <div class="faculty-image">
+
+                <img
+                    src="https://randomuser.me/api/portraits/women/49.jpg"
+                    alt="Prof Neha Joshi">
+
+                <div class="social">
+
+                    <a href="#">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="faculty-content">
+
+                <h3>
+                    Prof. Neha Joshi
+                </h3>
+
+                <div class="position">
+                    Assistant Professor
+                </div>
+
+                <p>
+                    Specialization in Accounting,
+                    Finance and Business Management.
+                </p>
+
+                <span class="department-tag">
+                    Commerce
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FACULTY 6 -->
+
+        <div class="faculty-card"
+             data-department="it"
+             data-name="Prof. Rohan Jadhav">
+
+            <div class="faculty-image">
+
+                <img
+                    src="https://randomuser.me/api/portraits/men/52.jpg"
+                    alt="Prof Rohan Jadhav">
+
+                <div class="social">
+
+                    <a href="#">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="faculty-content">
+
+                <h3>
+                    Prof. Rohan Jadhav
+                </h3>
+
+                <div class="position">
+                    Assistant Professor
+                </div>
+
+                <p>
+                    Specialization in Database Systems,
+                    Cloud Computing and Web Technologies.
+                </p>
+
+                <span class="department-tag">
+                    Information Technology
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div id="noResult">
+        <i class="fa-solid fa-user-slash"></i>
+        <br><br>
+        No faculty members found.
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+
+        <div>
+
+            <h3>
+                <i class="fa-solid fa-graduation-cap"></i>
+                MIT ACS BARSHI
+            </h3>
+
+            <p>
+                A modern frontend college portal created
+                for students and academic communities.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="departments.html">
+                        Departments
+                    </a>
+                </li>
+
+                <li>
+                    <a href="faculty.html">
+                        Faculty
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Maharashtra, India
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                info@mitacs.edu
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 MIT ACS .
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+    /* ================= MOBILE MENU ================= */
+
+    function toggleMenu() {
+
+        document
+            .getElementById("navLinks")
+            .classList
+            .toggle("active");
+
+    }
+
+
+
+    /* ================= VARIABLES ================= */
+
+    let selectedDepartment = "all";
+
+
+
+    /* ================= SEARCH + DEPARTMENT FILTER ================= */
+
+    function filterFaculty() {
+
+        let searchValue =
+            document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+        let cards =
+            document.querySelectorAll(".faculty-card");
+
+        let visibleCards = 0;
+
+
+        cards.forEach(function(card) {
+
+            let name =
+                card
+                .getAttribute("data-name")
+                .toLowerCase();
+
+            let department =
+                card
+                .getAttribute("data-department");
+
+
+            let matchesSearch =
+                name.includes(searchValue);
+
+            let matchesDepartment =
+                selectedDepartment === "all" ||
+                department === selectedDepartment;
+
+
+            if (matchesSearch && matchesDepartment) {
+
+                card.style.display = "block";
+
+                visibleCards++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        if (visibleCards === 0) {
+
+            document
+                .getElementById("noResult")
+                .style.display = "block";
+
+        } else {
+
+            document
+                .getElementById("noResult")
+                .style.display = "none";
+
+        }
+
+    }
+
+
+
+    /* ================= DEPARTMENT FILTER ================= */
+
+    function filterDepartment(department, button) {
+
+        selectedDepartment = department;
+
+
+        document
+            .querySelectorAll(".filter-btn")
+            .forEach(function(btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+
+        button.classList.add("active");
+
+
+        filterFaculty();
+
+    }
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,1648 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Examination | MIT ACS</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+
+            background: #101828;
+
+            padding: 15px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        .logo {
+
+            color: white;
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .logo i {
+
+            color: #4f9cff;
+
+            font-size: 28px;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 28px;
+
+            list-style: none;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: .3s;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links .active {
+
+            color: #4f9cff;
+        }
+
+
+        .menu-btn {
+
+            display: none;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .page-header {
+
+            height: 330px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            color: white;
+
+
+            background:
+
+            linear-gradient(
+                rgba(16,24,40,.88),
+                rgba(16,24,40,.88)
+            ),
+
+            url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .page-header h1 {
+
+            font-size: 50px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .page-header p {
+
+            color: #d7dce5;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .exam-section {
+
+            padding: 80px 7%;
+        }
+
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+
+        .section-title span {
+
+            color: #4f9cff;
+
+            font-weight: 600;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 35px;
+
+            margin-top: 8px;
+        }
+
+
+        .section-title p {
+
+            color: #777;
+
+            margin-top: 10px;
+        }
+
+
+        /* ================= EXAM INFO ================= */
+
+        .exam-info {
+
+            display: grid;
+
+            grid-template-columns:
+            repeat(4, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 50px;
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow:
+            0 8px 25px rgba(0,0,0,.06);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            transition: .3s;
+        }
+
+
+        .info-card:hover {
+
+            transform: translateY(-5px);
+        }
+
+
+        .info-icon {
+
+            width: 55px;
+
+            height: 55px;
+
+            border-radius: 12px;
+
+            background: #eaf3ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 22px;
+        }
+
+
+        .info-card h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .info-card p {
+
+            color: #777;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= CONTROLS ================= */
+
+        .controls {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .search-box {
+
+            position: relative;
+
+            width: 350px;
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            padding: 14px 45px 14px 18px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 9px;
+
+            background: white;
+
+            box-shadow:
+            0 5px 20px rgba(0,0,0,.06);
+        }
+
+
+        .search-box i {
+
+            position: absolute;
+
+            right: 17px;
+
+            top: 15px;
+
+            color: #4f9cff;
+        }
+
+
+        .semester-select {
+
+            padding: 13px 18px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 9px;
+
+            background: white;
+
+            box-shadow:
+            0 5px 20px rgba(0,0,0,.06);
+
+            cursor: pointer;
+        }
+
+
+        /* ================= TABLE ================= */
+
+        .table-container {
+
+            background: white;
+
+            border-radius: 15px;
+
+            overflow-x: auto;
+
+            box-shadow:
+            0 8px 30px rgba(0,0,0,.06);
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 750px;
+        }
+
+
+        th {
+
+            background: #101828;
+
+            color: white;
+
+            padding: 17px;
+
+            text-align: left;
+
+            font-size: 13px;
+        }
+
+
+        td {
+
+            padding: 17px;
+
+            border-bottom: 1px solid #eee;
+
+            font-size: 13px;
+
+            color: #555;
+        }
+
+
+        tr:hover td {
+
+            background: #f8fbff;
+        }
+
+
+        .subject {
+
+            font-weight: 600;
+
+            color: #222;
+        }
+
+
+        .exam-date {
+
+            color: #2563eb;
+
+            font-weight: 600;
+        }
+
+
+        .time {
+
+            font-weight: 500;
+        }
+
+
+        .status {
+
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        .upcoming {
+
+            background: #fff7ed;
+
+            color: #ea580c;
+        }
+
+
+        .completed {
+
+            background: #ecfdf5;
+
+            color: #059669;
+        }
+
+
+        /* ================= HALL TICKET ================= */
+
+        .hall-ticket {
+
+            margin-top: 60px;
+
+            background: linear-gradient(
+                135deg,
+                #101828,
+                #1d3557
+            );
+
+            color: white;
+
+            padding: 45px;
+
+            border-radius: 18px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+
+        .hall-ticket h2 {
+
+            margin-bottom: 10px;
+
+            font-size: 27px;
+        }
+
+
+        .hall-ticket p {
+
+            color: #c6cfdb;
+
+            line-height: 1.7;
+
+            font-size: 13px;
+
+            max-width: 650px;
+        }
+
+
+        .hall-ticket button {
+
+            border: none;
+
+            background: #4f9cff;
+
+            color: white;
+
+            padding: 13px 22px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            transition: .3s;
+        }
+
+
+        .hall-ticket button:hover {
+
+            background: white;
+
+            color: #2563eb;
+        }
+
+
+        /* ================= RULES ================= */
+
+        .rules {
+
+            margin-top: 60px;
+        }
+
+
+        .rules h2 {
+
+            margin-bottom: 25px;
+
+            text-align: center;
+        }
+
+
+        .rules-grid {
+
+            display: grid;
+
+            grid-template-columns:
+            repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .rule-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 14px;
+
+            box-shadow:
+            0 8px 25px rgba(0,0,0,.05);
+        }
+
+
+        .rule-card i {
+
+            color: #4f9cff;
+
+            font-size: 25px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .rule-card h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .rule-card p {
+
+            color: #777;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #0b1120;
+
+            color: white;
+
+            padding: 50px 7% 20px;
+        }
+
+
+        .footer-content {
+
+            display: grid;
+
+            grid-template-columns:
+            2fr 1fr 1fr;
+
+            gap: 40px;
+        }
+
+
+        footer h3 {
+
+            margin-bottom: 15px;
+        }
+
+
+        footer p {
+
+            color: #aab2c0;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+
+        footer ul {
+
+            list-style: none;
+        }
+
+
+        footer li {
+
+            margin-bottom: 10px;
+        }
+
+
+        footer a {
+
+            color: #aab2c0;
+
+            text-decoration: none;
+        }
+
+
+        footer a:hover {
+
+            color: white;
+        }
+
+
+        .copyright {
+
+            border-top: 1px solid #273044;
+
+            margin-top: 35px;
+
+            padding-top: 20px;
+
+            text-align: center;
+
+            color: #7f899a;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+
+                display: none;
+
+                position: absolute;
+
+                top: 65px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: #101828;
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 20px;
+            }
+
+
+            .nav-links.active {
+
+                display: flex;
+            }
+
+
+            .menu-btn {
+
+                display: block;
+            }
+
+
+            .exam-info {
+
+                grid-template-columns:
+                repeat(2, 1fr);
+            }
+
+
+            .rules-grid {
+
+                grid-template-columns:
+                1fr;
+            }
+
+
+            .hall-ticket {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .footer-content {
+
+                grid-template-columns:
+                1fr;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .page-header h1 {
+
+                font-size: 35px;
+            }
+
+
+            .exam-info {
+
+                grid-template-columns:
+                1fr;
+            }
+
+
+            .search-box {
+
+                width: 100%;
+            }
+
+
+            .hall-ticket {
+
+                padding: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        MIT ACS BARSHI
+
+    </div>
+
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="about.html">
+                About
+            </a>
+        </li>
+
+        <li>
+            <a href="departments.html">
+                Departments
+            </a>
+        </li>
+
+        <li>
+            <a href="faculty.html">
+                Faculty
+            </a>
+        </li>
+
+        <li>
+            <a href="courses.html">
+                Courses
+            </a>
+        </li>
+
+        <li>
+            <a href="notices.html">
+                Notices
+            </a>
+        </li>
+
+        <li>
+            <a href="examination.html"
+               class="active">
+                Examination
+            </a>
+        </li>
+
+        <li>
+            <a href="contact.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="menu-btn"
+         onclick="toggleMenu()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HEADER ================= -->
+
+<section class="page-header">
+
+    <div>
+
+        <h1>
+            Examination
+        </h1>
+
+        <p>
+            Check your examination schedule and important instructions.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= EXAM SECTION ================= -->
+
+<section class="exam-section">
+
+
+    <div class="section-title">
+
+        <span>
+            ACADEMIC EXAMINATIONS
+        </span>
+
+        <h2>
+            Examination Schedule
+        </h2>
+
+        <p>
+            Stay updated with upcoming examinations.
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= INFO CARDS ================= -->
+
+    <div class="exam-info">
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Exam Start
+                </h3>
+
+                <p>
+                    05 September 2026
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Exam End
+                </h3>
+
+                <p>
+                    25 September 2026
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-clock"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Exam Time
+                </h3>
+
+                <p>
+                    10:00 AM – 01:00 PM
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Exam Mode
+                </h3>
+
+                <p>
+                    Offline / Campus
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= CONTROLS ================= -->
+
+    <div class="controls">
+
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search subject..."
+                onkeyup="searchExam()">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+
+        <select
+            class="semester-select"
+            id="semesterSelect"
+            onchange="filterSemester()">
+
+            <option value="all">
+                All Semesters
+            </option>
+
+            <option value="1">
+                Semester 1
+            </option>
+
+            <option value="2">
+                Semester 2
+            </option>
+
+            <option value="3">
+                Semester 3
+            </option>
+
+            <option value="4">
+                Semester 4
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Date
+                    </th>
+
+                    <th>
+                        Day
+                    </th>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Semester
+                    </th>
+
+                    <th>
+                        Time
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="examTable">
+
+
+                <tr data-semester="3">
+
+                    <td class="exam-date">
+                        05 Sep 2026
+                    </td>
+
+                    <td>
+                        Saturday
+                    </td>
+
+                    <td class="subject">
+                        Data Structures
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td class="time">
+                        10:00 AM
+                    </td>
+
+                    <td>
+                        <span class="status upcoming">
+                            Upcoming
+                        </span>
+                    </td>
+
+                </tr>
+
+
+
+                <tr data-semester="3">
+
+                    <td class="exam-date">
+                        08 Sep 2026
+                    </td>
+
+                    <td>
+                        Tuesday
+                    </td>
+
+                    <td class="subject">
+                        Python Programming
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td class="time">
+                        10:00 AM
+                    </td>
+
+                    <td>
+                        <span class="status upcoming">
+                            Upcoming
+                        </span>
+                    </td>
+
+                </tr>
+
+
+
+                <tr data-semester="3">
+
+                    <td class="exam-date">
+                        11 Sep 2026
+                    </td>
+
+                    <td>
+                        Friday
+                    </td>
+
+                    <td class="subject">
+                        Database Management System
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td class="time">
+                        10:00 AM
+                    </td>
+
+                    <td>
+                        <span class="status upcoming">
+                            Upcoming
+                        </span>
+                    </td>
+
+                </tr>
+
+
+
+                <tr data-semester="3">
+
+                    <td class="exam-date">
+                        15 Sep 2026
+                    </td>
+
+                    <td>
+                        Tuesday
+                    </td>
+
+                    <td class="subject">
+                        Operating System
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td class="time">
+                        10:00 AM
+                    </td>
+
+                    <td>
+                        <span class="status upcoming">
+                            Upcoming
+                        </span>
+                    </td>
+
+                </tr>
+
+
+
+                <tr data-semester="3">
+
+                    <td class="exam-date">
+                        18 Sep 2026
+                    </td>
+
+                    <td>
+                        Friday
+                    </td>
+
+                    <td class="subject">
+                        Software Engineering
+                    </td>
+
+                    <td>
+                        3
+                    </td>
+
+                    <td class="time">
+                        10:00 AM
+                    </td>
+
+                    <td>
+                        <span class="status upcoming">
+                            Upcoming
+                        </span>
+                    </td>
+
+                </tr>
+
+
+
+                <tr data-semester="2">
+
+                    <td class="exam-date">
+                        08 Sep 2026
+                    </td>
+
+                    <td>
+                        Tuesday
+                    </td>
+
+                    <td class="subject">
+                        Object Oriented Programming
+                    </td>
+
+                    <td>
+                        2
+                    </td>
+
+                    <td class="time">
+                        02:00 PM
+                    </td>
+
+                    <td>
+                        <span class="status upcoming">
+                            Upcoming
+                        </span>
+                    </td>
+
+                </tr>
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- ================= HALL TICKET ================= -->
+
+    <div class="hall-ticket">
+
+        <div>
+
+            <h2>
+                <i class="fa-solid fa-id-card"></i>
+                Hall Ticket
+            </h2>
+
+            <p>
+                Students can access their examination hall ticket
+                before the examination. Bring a valid hall ticket
+                and college ID card to the examination center.
+            </p>
+
+        </div>
+
+
+        <button onclick="hallTicket()">
+
+            <i class="fa-solid fa-download"></i>
+
+            Download Hall Ticket
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ================= RULES ================= -->
+
+    <div class="rules">
+
+        <h2>
+            Examination Instructions
+        </h2>
+
+
+        <div class="rules-grid">
+
+
+            <div class="rule-card">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h3>
+                    Reach Early
+                </h3>
+
+                <p>
+                    Students should reach the examination
+                    hall at least 30 minutes before the
+                    scheduled examination time.
+                </p>
+
+            </div>
+
+
+
+            <div class="rule-card">
+
+                <i class="fa-solid fa-id-card"></i>
+
+                <h3>
+                    Carry ID Card
+                </h3>
+
+                <p>
+                    Carry your college identity card and
+                    examination hall ticket to the
+                    examination center.
+                </p>
+
+            </div>
+
+
+
+            <div class="rule-card">
+
+                <i class="fa-solid fa-mobile-screen-button"></i>
+
+                <h3>
+                    Electronic Devices
+                </h3>
+
+                <p>
+                    Mobile phones, smart watches and
+                    unauthorized electronic devices are
+                    not permitted inside the examination hall.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+
+        <div>
+
+            <h3>
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                MIT ACS BARSHI
+
+            </h3>
+
+            <p>
+                A modern frontend college portal created
+                for students and academic communities.
+            </p>
+
+        </div>
+
+
+
+        <div>
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="courses.html">
+                        Courses
+                    </a>
+                </li>
+
+                <li>
+                    <a href="faculty.html">
+                        Faculty
+                    </a>
+                </li>
+
+                <li>
+                    <a href="notices.html">
+                        Notices
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div>
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Maharashtra, India
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                info@mitacs.edu
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 98765 43210
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 MIT ACS BARSH.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* ================= MOBILE MENU ================= */
+
+    function toggleMenu() {
+
+        document
+            .getElementById("navLinks")
+            .classList
+            .toggle("active");
+
+    }
+
+
+
+    /* ================= SEARCH ================= */
+
+    function searchExam() {
+
+        let searchValue =
+            document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+
+        let selectedSemester =
+            document
+            .getElementById("semesterSelect")
+            .value;
+
+
+        let rows =
+            document
+            .querySelectorAll("#examTable tr");
+
+
+        rows.forEach(function(row) {
+
+            let subject =
+                row
+                .querySelector(".subject")
+                .textContent
+                .toLowerCase();
+
+
+            let semester =
+                row
+                .getAttribute("data-semester");
+
+
+            let matchesSearch =
+                subject.includes(searchValue);
+
+
+            let matchesSemester =
+                selectedSemester === "all" ||
+                semester === selectedSemester;
+
+
+            if (
+                matchesSearch &&
+                matchesSemester
+            ) {
+
+                row.style.display = "";
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+
+    /* ================= SEMESTER FILTER ================= */
+
+    function filterSemester() {
+
+        searchExam();
+
+    }
+
+
+
+    /* ================= HALL TICKET ================= */
+
+    function hallTicket() {
+
+        alert(
+            "Hall Ticket Download\n\n" +
+            "This is a frontend-only demo.\n\n" +
+            "Backend integration can be added later."
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
+

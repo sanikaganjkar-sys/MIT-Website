@@ -1,0 +1,739 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MIT ACS BARSHI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            width: 100%;
+            background: #101828;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #4f9cff;
+            font-size: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4f9cff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            padding: 70px 7%;
+            background:
+                linear-gradient(rgba(16,24,40,0.82), rgba(16,24,40,0.82)),
+                url("https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            color: white;
+        }
+
+        .hero-content span {
+            color: #65a9ff;
+            font-weight: 600;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .hero-content p {
+            color: #d7dce5;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #4f9cff;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: #101828;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            padding: 50px 7%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            background: white;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-card i {
+            font-size: 30px;
+            color: #4f9cff;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+        }
+
+        .stat-card p {
+            color: #777;
+        }
+
+        /* ================= SECTION ================= */
+
+        .section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: #4f9cff;
+            font-weight: 600;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-top: 8px;
+        }
+
+        /* ================= CARDS ================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            background: #eaf3ff;
+            color: #4f9cff;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* ================= NOTICE ================= */
+
+        .notice-section {
+            background: #101828;
+            color: white;
+        }
+
+        .notice-section .section-title p {
+            color: #b8c0ce;
+        }
+
+        .notice-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .notice {
+            background: #1b2638;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notice h4 {
+            margin-bottom: 5px;
+        }
+
+        .notice p {
+            color: #b8c0ce;
+            font-size: 13px;
+        }
+
+        .date {
+            background: #4f9cff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* ================= CTA ================= */
+
+        .cta {
+            margin: 0 7% 80px;
+            padding: 60px;
+            text-align: center;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #4f9cff, #2563eb);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            background: white;
+            color: #2563eb;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #0b1120;
+            color: white;
+            padding: 50px 7% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #aab2c0;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #aab2c0;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #273044;
+            margin-top: 35px;
+            padding-top: 20px;
+            color: #7f899a;
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: #101828;
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 5%;
+            }
+
+            .cta {
+                margin: 0 5% 60px;
+                padding: 40px 20px;
+            }
+
+            .cta h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        Smart College
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li><a href="notices.html">Notices</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span>WELCOME TO MIT ACS BARSHI</span>
+
+        <h1>
+            Learn. Innovate.
+            <br>
+            Build Your Future.
+        </h1>
+
+        <p>
+            A modern digital college portal designed to connect
+            students, faculty and campus activities in one place.
+        </p>
+
+        <a href="about.html" class="btn primary-btn">
+            Explore College
+        </a>
+
+        <a href="departments.html" class="btn secondary-btn">
+            View Departments
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="stat-card">
+        <i class="fa-solid fa-users"></i>
+        <h2>5000+</h2>
+        <p>Students</p>
+    </div>
+
+    <div class="stat-card">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <h2>200+</h2>
+        <p>Faculty Members</p>
+    </div>
+
+    <div class="stat-card">
+        <i class="fa-solid fa-book"></i>
+        <h2>30+</h2>
+        <p>Courses</p>
+    </div>
+
+    <div class="stat-card">
+        <i class="fa-solid fa-award"></i>
+        <h2>25+</h2>
+        <p>Years of Excellence</p>
+    </div>
+
+</section>
+
+
+<!-- ================= DEPARTMENTS ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+        <span>ACADEMICS</span>
+        <h2>Our Departments</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+
+            <h3>Computer Science</h3>
+
+            <p>
+                Learn programming, artificial intelligence,
+                data science, cybersecurity and modern technologies.
+            </p>
+        </div>
+
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+
+            <h3>Science</h3>
+
+            <p>
+                Explore physics, chemistry, mathematics and
+                scientific research through practical learning.
+            </p>
+        </div>
+
+
+        <div class="card">
+            <div class="card-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <h3>Commerce</h3>
+
+            <p>
+                Develop knowledge in finance, accounting,
+                business management and entrepreneurship.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NOTICES ================= -->
+
+<section class="section notice-section">
+
+    <div class="section-title">
+
+        <span>STAY UPDATED</span>
+
+        <h2>Latest Notices</h2>
+
+        <p>
+            Important announcements and updates for students.
+        </p>
+
+    </div>
+
+
+    <div class="notice-container">
+
+        <div class="notice">
+
+            <div>
+                <h4>Semester Examination Schedule</h4>
+                <p>Check the latest examination timetable.</p>
+            </div>
+
+            <span class="date">AUG 29</span>
+
+        </div>
+
+
+        <div class="notice">
+
+            <div>
+                <h4>Hackathon 2026 Registration</h4>
+                <p>Register for the upcoming college hackathon.</p>
+            </div>
+
+            <span class="date">AUG 31</span>
+
+        </div>
+
+
+        <div class="notice">
+
+            <div>
+                <h4>New Academic Session</h4>
+                <p>Important information regarding the new session.</p>
+            </div>
+
+            <span class="date">AUG 25</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>Explore Your College</h2>
+
+    <p>
+        Access departments, faculty, courses, notices and
+        important college information.
+    </p>
+
+    <a href="about.html">
+        Get Started
+    </a>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>
+                <i class="fa-solid fa-graduation-cap"></i>
+                Smart College
+            </h3>
+
+            <p>
+                A modern frontend college portal created
+                for students and academic communities.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Maharashtra, India
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                info@mitacscollege.edu
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+        © 2026 MIT ACS BARSHI. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    function toggleMenu() {
+
+        const nav = document.getElementById("navLinks");
+
+        nav.classList.toggle("active");
+
+    }
+
+</script>
+
+</body>
+</html>
+

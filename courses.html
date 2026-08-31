@@ -1,0 +1,1206 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Courses | Smart College</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            background: #101828;
+            padding: 15px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: #4f9cff;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #4f9cff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            height: 330px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+
+            background:
+            linear-gradient(
+                rgba(16,24,40,.86),
+                rgba(16,24,40,.86)
+            ),
+            url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .page-header h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #d7dce5;
+        }
+
+
+        /* ================= COURSES ================= */
+
+        .courses-section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: #4f9cff;
+            font-weight: 600;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #777;
+            margin-top: 10px;
+        }
+
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 16px 50px 16px 20px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 10px;
+
+            background: white;
+
+            box-shadow:
+            0 8px 25px rgba(0,0,0,.07);
+
+            font-size: 14px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 17px;
+            color: #4f9cff;
+        }
+
+
+        /* ================= FILTERS ================= */
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-bottom: 45px;
+        }
+
+        .filter-btn {
+            border: none;
+
+            padding: 10px 18px;
+
+            border-radius: 20px;
+
+            background: white;
+            color: #555;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #4f9cff;
+            color: white;
+        }
+
+
+        /* ================= COURSE GRID ================= */
+
+        .course-grid {
+            display: grid;
+
+            grid-template-columns:
+            repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* ================= COURSE CARD ================= */
+
+        .course-card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 16px;
+
+            box-shadow:
+            0 8px 30px rgba(0,0,0,.06);
+
+            transition: .3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+            0 15px 35px rgba(0,0,0,.12);
+        }
+
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+
+            background: #eaf3ff;
+            color: #4f9cff;
+
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .course-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .course-card p {
+            color: #777;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================= COURSE DETAILS ================= */
+
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+
+            border-top: 1px solid #eee;
+
+            padding-top: 18px;
+
+            margin-bottom: 18px;
+        }
+
+        .detail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            color: #666;
+
+            font-size: 12px;
+        }
+
+        .detail i {
+            color: #4f9cff;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .course-btn {
+            display: inline-block;
+
+            width: 100%;
+
+            text-align: center;
+
+            padding: 11px;
+
+            background: #101828;
+
+            color: white;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: .3s;
+        }
+
+        .course-btn:hover {
+            background: #4f9cff;
+        }
+
+
+        /* ================= NO RESULT ================= */
+
+        #noResult {
+            display: none;
+
+            text-align: center;
+
+            color: #777;
+
+            padding: 30px;
+        }
+
+
+        /* ================= CTA ================= */
+
+        .cta {
+            margin: 0 7% 80px;
+
+            padding: 60px 30px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            background:
+            linear-gradient(
+                135deg,
+                #4f9cff,
+                #2563eb
+            );
+
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+            color: #eaf2ff;
+        }
+
+        .cta a {
+            display: inline-block;
+
+            background: white;
+
+            color: #2563eb;
+
+            padding: 12px 25px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #0b1120;
+
+            color: white;
+
+            padding: 50px 7% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+
+            grid-template-columns:
+            2fr 1fr 1fr;
+
+            gap: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #aab2c0;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #aab2c0;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #273044;
+
+            margin-top: 35px;
+
+            padding-top: 20px;
+
+            text-align: center;
+
+            color: #7f899a;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 65px;
+                left: 0;
+
+                width: 100%;
+
+                background: #101828;
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .course-grid {
+                grid-template-columns:
+                repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            .page-header h1 {
+                font-size: 35px;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        Smart College
+
+    </div>
+
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="about.html">
+                About
+            </a>
+        </li>
+
+        <li>
+            <a href="departments.html">
+                Departments
+            </a>
+        </li>
+
+        <li>
+            <a href="faculty.html">
+                Faculty
+            </a>
+        </li>
+
+        <li>
+            <a href="courses.html" class="active">
+                Courses
+            </a>
+        </li>
+
+        <li>
+            <a href="notices.html">
+                Notices
+            </a>
+        </li>
+
+        <li>
+            <a href="contact.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="menu-btn"
+         onclick="toggleMenu()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HEADER ================= -->
+
+<section class="page-header">
+
+    <div>
+
+        <h1>Our Courses</h1>
+
+        <p>
+            Explore programs designed for your future.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= COURSE SECTION ================= -->
+
+<section class="courses-section">
+
+
+    <div class="section-title">
+
+        <span>ACADEMIC PROGRAMS</span>
+
+        <h2>Choose Your Course</h2>
+
+        <p>
+            Explore undergraduate and postgraduate programs.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search courses..."
+            onkeyup="filterCourses()">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+
+        <button
+            class="filter-btn active"
+            onclick="filterCategory('all', this)">
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('science', this)">
+            Science
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('commerce', this)">
+            Commerce
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('management', this)">
+            Management
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('technology', this)">
+            Technology
+        </button>
+
+    </div>
+
+
+    <!-- COURSE GRID -->
+
+    <div class="course-grid" id="courseGrid">
+
+
+        <!-- COURSE 1 -->
+
+        <div class="course-card"
+             data-category="technology"
+             data-name="B.Sc Computer Science">
+
+            <div class="course-icon">
+
+                <i class="fa-solid fa-laptop-code"></i>
+
+            </div>
+
+            <h3>
+                B.Sc Computer Science
+            </h3>
+
+            <p>
+                Learn programming, data structures,
+                databases, web development and
+                artificial intelligence.
+            </p>
+
+            <div class="course-details">
+
+                <div class="detail">
+                    <i class="fa-regular fa-clock"></i>
+                    3 Years
+                </div>
+
+                <div class="detail">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    UG
+                </div>
+
+            </div>
+
+            <a href="#" class="course-btn">
+                View Course
+            </a>
+
+        </div>
+
+
+
+        <!-- COURSE 2 -->
+
+        <div class="course-card"
+             data-category="technology"
+             data-name="BCA">
+
+            <div class="course-icon">
+
+                <i class="fa-solid fa-code"></i>
+
+            </div>
+
+            <h3>
+                Bachelor of Computer Applications
+            </h3>
+
+            <p>
+                Develop software development,
+                programming and application development
+                skills.
+            </p>
+
+            <div class="course-details">
+
+                <div class="detail">
+                    <i class="fa-regular fa-clock"></i>
+                    3 Years
+                </div>
+
+                <div class="detail">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    UG
+                </div>
+
+            </div>
+
+            <a href="#" class="course-btn">
+                View Course
+            </a>
+
+        </div>
+
+
+
+        <!-- COURSE 3 -->
+
+        <div class="course-card"
+             data-category="science"
+             data-name="B.Sc Physics">
+
+            <div class="course-icon">
+
+                <i class="fa-solid fa-atom"></i>
+
+            </div>
+
+            <h3>
+                B.Sc Physics
+            </h3>
+
+            <p>
+                Study mechanics, electronics,
+                quantum physics and modern
+                scientific concepts.
+            </p>
+
+            <div class="course-details">
+
+                <div class="detail">
+                    <i class="fa-regular fa-clock"></i>
+                    3 Years
+                </div>
+
+                <div class="detail">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    UG
+                </div>
+
+            </div>
+
+            <a href="#" class="course-btn">
+                View Course
+            </a>
+
+        </div>
+
+
+
+        <!-- COURSE 4 -->
+
+        <div class="course-card"
+             data-category="science"
+             data-name="B.Sc Chemistry">
+
+            <div class="course-icon">
+
+                <i class="fa-solid fa-flask"></i>
+
+            </div>
+
+            <h3>
+                B.Sc Chemistry
+            </h3>
+
+            <p>
+                Explore organic, inorganic and
+                physical chemistry with practical
+                laboratory learning.
+            </p>
+
+            <div class="course-details">
+
+                <div class="detail">
+                    <i class="fa-regular fa-clock"></i>
+                    3 Years
+                </div>
+
+                <div class="detail">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    UG
+                </div>
+
+            </div>
+
+            <a href="#" class="course-btn">
+                View Course
+            </a>
+
+        </div>
+
+
+
+        <!-- COURSE 5 -->
+
+        <div class="course-card"
+             data-category="commerce"
+             data-name="B.Com">
+
+            <div class="course-icon">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <h3>
+                Bachelor of Commerce
+            </h3>
+
+            <p>
+                Learn accounting, finance, taxation,
+                economics and business management.
+            </p>
+
+            <div class="course-details">
+
+                <div class="detail">
+                    <i class="fa-regular fa-clock"></i>
+                    3 Years
+                </div>
+
+                <div class="detail">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    UG
+                </div>
+
+            </div>
+
+            <a href="#" class="course-btn">
+                View Course
+            </a>
+
+        </div>
+
+
+
+        <!-- COURSE 6 -->
+
+        <div class="course-card"
+             data-category="management"
+             data-name="BBA">
+
+            <div class="course-icon">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+            </div>
+
+            <h3>
+                Bachelor of Business Administration
+            </h3>
+
+            <p>
+                Develop leadership, marketing,
+                entrepreneurship and business
+                management skills.
+            </p>
+
+            <div class="course-details">
+
+                <div class="detail">
+                    <i class="fa-regular fa-clock"></i>
+                    3 Years
+                </div>
+
+                <div class="detail">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    UG
+                </div>
+
+            </div>
+
+            <a href="#" class="course-btn">
+                View Course
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div id="noResult">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        <br><br>
+
+        No courses found.
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+        Ready to Start Your Journey?
+    </h2>
+
+    <p>
+        Choose the right course and build the future
+        you want.
+    </p>
+
+    <a href="contact.html">
+        Contact Us
+    </a>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+
+        <div>
+
+            <h3>
+                <i class="fa-solid fa-graduation-cap"></i>
+                Smart College
+            </h3>
+
+            <p>
+                A modern frontend college portal created
+                for students and academic communities.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="departments.html">
+                        Departments
+                    </a>
+                </li>
+
+                <li>
+                    <a href="faculty.html">
+                        Faculty
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Maharashtra, India
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                info@smartcollege.edu
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Smart College.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+    /* ================= MOBILE MENU ================= */
+
+    function toggleMenu() {
+
+        document
+            .getElementById("navLinks")
+            .classList
+            .toggle("active");
+
+    }
+
+
+    /* ================= VARIABLES ================= */
+
+    let selectedCategory = "all";
+
+
+    /* ================= COURSE FILTER ================= */
+
+    function filterCourses() {
+
+        let searchValue =
+            document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+        let cards =
+            document.querySelectorAll(".course-card");
+
+        let visibleCards = 0;
+
+
+        cards.forEach(function(card) {
+
+            let name =
+                card
+                .getAttribute("data-name")
+                .toLowerCase();
+
+            let category =
+                card
+                .getAttribute("data-category");
+
+
+            let matchesSearch =
+                name.includes(searchValue);
+
+            let matchesCategory =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+
+            if (
+                matchesSearch &&
+                matchesCategory
+            ) {
+
+                card.style.display = "block";
+
+                visibleCards++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        if (visibleCards === 0) {
+
+            document
+                .getElementById("noResult")
+                .style.display = "block";
+
+        } else {
+
+            document
+                .getElementById("noResult")
+                .style.display = "none";
+
+        }
+
+    }
+
+
+    /* ================= CATEGORY FILTER ================= */
+
+    function filterCategory(category, button) {
+
+        selectedCategory = category;
+
+
+        document
+            .querySelectorAll(".filter-btn")
+            .forEach(function(btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+
+        button.classList.add("active");
+
+
+        filterCourses();
+
+    }
+
+</script>
+
+
+</body>
+</html>
+```
